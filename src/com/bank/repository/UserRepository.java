@@ -13,7 +13,7 @@ public class UserRepository {
     static{
         User user1 = new User("Saravanan", "s", "9865433001", "admin", 0.0);
         User user2 = new User("Rithish", "r", "9952252304", "user", 1000.0);
-        User user3 = new User("Saraoja", "s", "9788008181", "user", 2000.0);
+        User user3 = new User("Saroja", "s", "9788008181", "user", 2000.0);
         User user4 = new User("Nandhini", "n", "8012288898", "user", 3000.0);
 
         users.add(user1);
@@ -37,5 +37,10 @@ public class UserRepository {
          else{
              return null;
          }
+    }
+
+    public boolean addNewCustomer(String username, String password, String contactNumber, String role, double accountBalance){
+        User newUser = new User(username, password, contactNumber, role, accountBalance);
+        return users.add(newUser);
     }
 }
