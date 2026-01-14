@@ -26,7 +26,7 @@ public class Main {
                     main.initAdmin();
                 }
                 else if(user.getRole().equals("user")){
-                    main.initUser();
+                    main.initUser(user);
                 }
                 else System.out.println("Invalid role!");
             }
@@ -57,20 +57,31 @@ public class Main {
                     break;
                 default:
                     System.out.println("Invalid choice!");
+                    break;
             }
         }
 
     }
-    private void initUser(){
+    private void initUser(User user){
         boolean flag = true;
         while(flag){
             System.out.println("1. Exit/Logout");
+            System.out.println("2. Check bank balance");
             int selectedOption = scn.nextInt();
 
             switch (selectedOption){
                 case 1:
                     flag = false;
                     System.out.println("Exited/Logged out...");
+                    break;
+                case 2:
+                    Double balance = main.fetchBankBalance(user.getUserName());
+                    if(balance == null){
+                        System.out.println("Your bank balance is:"+0.0);
+                    }
+                    else{
+                        System.out.println("Your bank balance is:"+balance);
+                    }
                     break;
                 default:
                     System.out.println("Invalid Choice!");
@@ -101,5 +112,9 @@ public class Main {
         else{
             System.out.println("Duplicate Entry, Customer account creation failed...");
         }
+    }
+
+    private Double fetchBankBalance(String username){
+        return userService.fetchBankBalance(username);
     }
 }

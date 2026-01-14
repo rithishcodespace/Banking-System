@@ -43,4 +43,17 @@ public class UserRepository {
         User newUser = new User(username, password, contactNumber, role, accountBalance);
         return users.add(newUser);
     }
+
+    public Double fetchBankBalance(String username){
+        List<User> result = users.stream()
+                .filter((user) -> user.getUserName().equals(username))
+                .collect(Collectors.toList());
+
+        if(result.isEmpty()){
+            return null;
+        }
+        else{
+            return result.get(0).getAccountBalance();
+        }
+    }
 }

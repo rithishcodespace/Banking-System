@@ -18,4 +18,8 @@ public class UserService {
     public boolean addNewCustomer(String username, String password, String contactNumber, String role, double accountBalance){
          return userRepository.addNewCustomer(username, password, contactNumber, role, accountBalance);
     }
+
+    public Double fetchBankBalance(String username){
+        return userRepository.fetchBankBalance(username);
+    }
 }
