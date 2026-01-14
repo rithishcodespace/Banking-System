@@ -46,6 +46,7 @@ public class Main {
 
         while(flag){
             int selectedOption = scn.nextInt();
+            scn.nextLine(); // clean left over line of nextInt
 
             switch (selectedOption){
                 case 1:
@@ -67,7 +68,9 @@ public class Main {
         while(flag){
             System.out.println("1. Exit/Logout");
             System.out.println("2. Check bank balance");
+            System.out.println("3. Fund Transfer");
             int selectedOption = scn.nextInt();
+            scn.nextLine(); // clean left over line of nextInt
 
             switch (selectedOption){
                 case 1:
@@ -83,6 +86,8 @@ public class Main {
                         System.out.println("Your bank balance is:"+balance);
                     }
                     break;
+                case 3:
+                    main.fundTransfer(user);
                 default:
                     System.out.println("Invalid Choice!");
                     break;
@@ -116,5 +121,31 @@ public class Main {
 
     private Double fetchBankBalance(String username){
         return userService.fetchBankBalance(username);
+    }
+
+    private User getUser(String username){
+        return userService.getUser(username);
+    }
+
+    private void fundTransfer(User user){
+        System.out.println("Enter payee user id");
+        String payeeUserName = scn.nextLine();
+        // find the account
+        User payeeAccount = getUser(payeeUserName);
+        if(payeeAccount == null){
+            System.out.println("Payee account not found!!");
+            return;
+        }
+        System.out.println("Enter the amount to be transferred");
+        Double amount = scn.nextDouble();
+        if(amount <= fetchBankBalance(user.getUserName())){
+            if(userService.transferAmount(user.getUserName(), payeeUserName, amount)){
+                System.out.println("Amount of $"+amount+" is transferred from "+user.getUserName()+" to "+payeeUserName);
+            }
+            else System.out.println("Amount transaction failed!!");
+        }
+        else{
+            System.out.println("Your bank balance is insufficient!!");
+        }
     }
 }

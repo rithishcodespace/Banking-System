@@ -22,4 +22,12 @@ public class UserService {
     public Double fetchBankBalance(String username){
         return userRepository.fetchBankBalance(username);
     }
+
+    public User getUser(String username){
+       return userRepository.getUser(username);
+    }
+
+    public boolean transferAmount(String LoggedIdUserName, String payeeUserName, Double Amount){
+        return userRepository.transferAmount(LoggedIdUserName,payeeUserName,Amount);
+    }
 }

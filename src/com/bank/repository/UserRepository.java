@@ -56,4 +56,50 @@ public class UserRepository {
             return result.get(0).getAccountBalance();
         }
     }
+
+    public User getUser(String username){
+        List<User> result = users.stream()
+                .filter((user) -> user.getUserName().equals(username))
+                .collect(Collectors.toList());
+
+        if(result.isEmpty()){
+            return null;
+        }
+        else{
+            return result.get(0);
+        }
+    }
+
+    public boolean transferAmount(String LoggedIdUserName, String payeeUserName, Double Amount){
+        boolean isDebit = Debit(LoggedIdUserName, Amount);
+        boolean isCredit = Credit(payeeUserName, Amount);
+
+        return isDebit && isCredit;
+    }
+
+    private boolean Debit(String userName, Double amount){
+        User LoggedInUser = getUser(userName);
+        Double accountBalance = LoggedInUser.getAccountBalance();
+
+        // set won't allow data manipulation so remove - update -add
+        users.remove(LoggedInUser);
+
+        Double finalBalance = accountBalance - amount;
+        LoggedInUser.setAccountBalance(finalBalance);
+
+        return users.add(LoggedInUser);
+    }
+
+    private boolean Credit(String userName, Double amount){
+        User payeeAccount = getUser(userName);
+        Double accountBalance = payeeAccount.getAccountBalance();
+
+        // set wont allow data manipulation so remove - update -add
+        users.remove(payeeAccount);
+
+        Double finalBalance = accountBalance + amount;
+        payeeAccount.setAccountBalance(finalBalance);
+
+        return users.add(payeeAccount);
+    }
 }
