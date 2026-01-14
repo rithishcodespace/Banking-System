@@ -1,14 +1,20 @@
 package com.bank.repository;
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.HashSet;
 import java.util.stream.Collectors;
 
+import com.bank.entity.Transaction;
 import com.bank.entity.User;
 
 public class UserRepository {
 
+    // store users
     private static Set<User>  users = new HashSet<>();
+    // store transactions
+    private static List<Transaction> transactions = new ArrayList<>();
 
     static{
         User user1 = new User("Saravanan", "s", "9865433001", "admin", 0.0);
@@ -71,13 +77,13 @@ public class UserRepository {
     }
 
     public boolean transferAmount(String LoggedIdUserName, String payeeUserName, Double Amount){
-        boolean isDebit = Debit(LoggedIdUserName, Amount);
-        boolean isCredit = Credit(payeeUserName, Amount);
+        boolean isDebit = Debit(LoggedIdUserName, Amount, payeeUserName);
+        boolean isCredit = Credit(payeeUserName, Amount, LoggedIdUserName);
 
         return isDebit && isCredit;
     }
 
-    private boolean Debit(String userName, Double amount){
+    private boolean Debit(String userName, Double amount, String payeeUserName){
         User LoggedInUser = getUser(userName);
         Double accountBalance = LoggedInUser.getAccountBalance();
 
@@ -87,19 +93,41 @@ public class UserRepository {
         Double finalBalance = accountBalance - amount;
         LoggedInUser.setAccountBalance(finalBalance);
 
+        Transaction transaction = new Transaction(
+                "Debit",
+                amount,
+                payeeUserName,
+                LocalDate.now(),
+                accountBalance,
+                finalBalance,
+                LoggedInUser.getUserName()
+        );
+
+        transactions.add(transaction);
         return users.add(LoggedInUser);
     }
 
-    private boolean Credit(String userName, Double amount){
-        User payeeAccount = getUser(userName);
+    private boolean Credit(String payeeUserName, Double amount, String loggedInUserName){
+        User payeeAccount = getUser(payeeUserName);
         Double accountBalance = payeeAccount.getAccountBalance();
 
-        // set wont allow data manipulation so remove - update -add
+        // set won't allow data manipulation so remove - update -add
         users.remove(payeeAccount);
 
         Double finalBalance = accountBalance + amount;
         payeeAccount.setAccountBalance(finalBalance);
 
+        Transaction transaction = new Transaction(
+                "Credit",
+                amount,
+                loggedInUserName,
+                LocalDate.now(),
+                accountBalance,
+                finalBalance,
+                payeeUserName
+        );
+
+        transactions.add(transaction);
         return users.add(payeeAccount);
     }
 }
