@@ -44,8 +44,10 @@ public class Main {
         System.out.println("1. Exit/Logout");
         System.out.println("2. Create a customer account");
         System.out.println("3. See all transactions of a user");
+        System.out.println("4. See Account Balance of a user");
 
         boolean flag = true;
+        String username;
 
         while(flag){
             int selectedOption = scn.nextInt();
@@ -60,10 +62,15 @@ public class Main {
                     addNewCustomer();
                     break;
                 case 3:
-                    System.out.println("Enter the username of to see their transactions");
-                    String username = scn.nextLine();
+                    System.out.println("Enter the Account username");
+                    username = scn.nextLine();
                     showTransactions(username);
                     break;
+                case 4:
+                    System.out.println("Enter the Account username");
+                    username = scn.nextLine();
+                    Double balance = main.fetchBankBalance(username);
+                    System.out.println("Account Balance of "+username+ " is: "+balance);
                 default:
                     System.out.println("Invalid choice!");
                     break;
