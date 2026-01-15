@@ -1,7 +1,9 @@
 package com.bank.main;
+import com.bank.entity.Transaction;
 import com.bank.entity.User;
 import com.bank.service.UserService;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -41,6 +43,7 @@ public class Main {
     private void initAdmin(){
         System.out.println("1. Exit/Logout");
         System.out.println("2. Create a customer account");
+        System.out.println("3. See all transactions of a user");
 
         boolean flag = true;
 
@@ -56,6 +59,11 @@ public class Main {
                 case 2:
                     addNewCustomer();
                     break;
+                case 3:
+                    System.out.println("Enter the username of to see their transactions");
+                    String username = scn.nextLine();
+                    showTransactions(username);
+                    break;
                 default:
                     System.out.println("Invalid choice!");
                     break;
@@ -69,6 +77,7 @@ public class Main {
             System.out.println("1. Exit/Logout");
             System.out.println("2. Check bank balance");
             System.out.println("3. Fund Transfer");
+            System.out.println("4. See all transactions");
             int selectedOption = scn.nextInt();
             scn.nextLine(); // clean left over line of nextInt
 
@@ -88,6 +97,10 @@ public class Main {
                     break;
                 case 3:
                     main.fundTransfer(user);
+                    break;
+                case 4:
+                    main.showTransactions(user.getUserName());
+                    break;
                 default:
                     System.out.println("Invalid Choice!");
                     break;
@@ -147,5 +160,23 @@ public class Main {
         else{
             System.out.println("Your bank balance is insufficient!!");
         }
+    }
+
+    private void showTransactions(String username){
+        List<Transaction> transactions = userService.showTransactions(username);
+        System.out.println("Date \t User Id \t Amout \t Type \t Initial Balance \t Final Balance");
+        System.out.println("-----------------------------------------------------------------------------------------");
+        for(Transaction t : transactions){
+            System.out.printf(
+                    "%-12s %-15s %-12.2f %-10s %-14.2f %-14.2f%n",
+                    t.getTransactionDate(),
+                    t.getTransactionUserName(),
+                    t.getTransactionAmount(),
+                    t.getTransactionType(),
+                    t.getInitialBalance(),
+                    t.getFinalBalance()
+            );
+        }
+        System.out.println("----------------------------------------------------------------------------------------");
     }
 }

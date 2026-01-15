@@ -4,12 +4,12 @@ import java.time.LocalDate;
 
 public class Transaction {
     private LocalDate transactionDate;
-    private String transactionUserName;
+    private String transactionUserName; // transaction made to
     private Double transactionAmount;
     private String transactionType;
     private Double initialBalance;
     private Double finalBalance;
-    private String transactionPerformedBy;
+    private String transactionPerformedBy; // loggedInUser
 
     public Transaction(String transactionType, Double transactionAmount, String transactionUserName, LocalDate transactionDate, Double initialBalance, Double finalBalance, String transacationPerformedBy) {
         this.transactionType = transactionType;

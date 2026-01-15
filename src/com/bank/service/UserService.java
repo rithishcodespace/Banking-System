@@ -1,7 +1,10 @@
 package com.bank.service;
 
+import com.bank.entity.Transaction;
 import com.bank.entity.User;
 import com.bank.repository.UserRepository;
+
+import java.util.List;
 
 public class UserService {
 
@@ -29,5 +32,9 @@ public class UserService {
 
     public boolean transferAmount(String LoggedIdUserName, String payeeUserName, Double Amount){
         return userRepository.transferAmount(LoggedIdUserName,payeeUserName,Amount);
+    }
+
+    public List<Transaction> showTransactions(String username){
+        return userRepository.showTransactions(username);
     }
 }

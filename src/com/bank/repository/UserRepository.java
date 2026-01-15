@@ -130,4 +130,12 @@ public class UserRepository {
         transactions.add(transaction);
         return users.add(payeeAccount);
     }
+
+    public List<Transaction> showTransactions(String username){
+        List<Transaction> filteredTransactions = transactions.stream()
+                .filter((t) -> t.getTransactionPerformedBy().equals(username))
+                .collect(Collectors.toList());
+
+        return filteredTransactions;
+    }
 }
