@@ -4,6 +4,7 @@ import com.bank.entity.Transaction;
 import com.bank.entity.User;
 import com.bank.repository.UserRepository;
 
+import java.util.HashMap;
 import java.util.List;
 
 public class UserService {
@@ -36,5 +37,13 @@ public class UserService {
 
     public List<Transaction> showTransactions(String username){
         return userRepository.showTransactions(username);
+    }
+
+    public void raiseChequeBookRequest(String userName){
+        userRepository.raiseChequeBookRequest(userName);
+    }
+
+    public HashMap<String,Boolean> getAllChequeBookRequest(){
+        return userRepository.getAllChequeBookRequest();
     }
 }

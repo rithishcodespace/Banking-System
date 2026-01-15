@@ -3,6 +3,7 @@ import com.bank.entity.Transaction;
 import com.bank.entity.User;
 import com.bank.service.UserService;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Scanner;
 
@@ -85,6 +86,7 @@ public class Main {
             System.out.println("2. Check bank balance");
             System.out.println("3. Fund Transfer");
             System.out.println("4. See all transactions");
+            System.out.println("5. Raise Cheque Book Request");
             int selectedOption = scn.nextInt();
             scn.nextLine(); // clean left over line of nextInt
 
@@ -108,6 +110,16 @@ public class Main {
                 case 4:
                     main.showTransactions(user.getUserName());
                     break;
+                case 5:
+                    HashMap<String,Boolean> chequeBookRequests = main.getAllChequeBookRequest();
+                    if(chequeBookRequests.containsKey(user.getUserName()) && chequeBookRequests.get(user.getUserName())){
+                        System.out.println("You have already raised a request, and it is approved");
+                    }
+                    else if(chequeBookRequests.containsKey(user.getUserName()) && !chequeBookRequests.get(user.getUserName())){
+                        System.out.println("You have already raised a request, and it is pending for approval");
+                    }
+                    else main.raiseChequeBookRequest(user.getUserName());
+                    break;
                 default:
                     System.out.println("Invalid Choice!");
                     break;
@@ -115,6 +127,11 @@ public class Main {
         }
         System.out.println("You are a customer");
     }
+
+    private void raiseChequeBookRequest(String username){
+        userService.raiseChequeBookRequest(username);
+    }
+
     private void addNewCustomer(){
         // collect new users information
         System.out.println("------------ Enter New User Details--------------");
@@ -185,5 +202,9 @@ public class Main {
             );
         }
         System.out.println("----------------------------------------------------------------------------------------");
+    }
+
+    private HashMap<String,Boolean> getAllChequeBookRequest(){
+        return userService.getAllChequeBookRequest();
     }
 }

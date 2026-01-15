@@ -1,9 +1,6 @@
 package com.bank.repository;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
-import java.util.HashSet;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import com.bank.entity.Transaction;
@@ -15,7 +12,8 @@ public class UserRepository {
     private static Set<User>  users = new HashSet<>();
     // store transactions
     private static List<Transaction> transactions = new ArrayList<>();
-
+    // store checkque book requests
+    HashMap<String, Boolean> chequeBookRequest = new HashMap<>();
     static{
         User user1 = new User("Saravanan", "s", "9865433001", "admin", 0.0);
         User user2 = new User("Rithish", "r", "9952252304", "user", 1000.0);
@@ -137,5 +135,13 @@ public class UserRepository {
                 .collect(Collectors.toList());
 
         return filteredTransactions;
+    }
+
+    public void raiseChequeBookRequest(String userName){
+        chequeBookRequest.put(userName,false); // request raised, pending for approval by the admin
+    }
+
+    public HashMap<String,Boolean> getAllChequeBookRequest(){
+        return chequeBookRequest;
     }
 }
