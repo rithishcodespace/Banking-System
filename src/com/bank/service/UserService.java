@@ -46,4 +46,12 @@ public class UserService {
     public HashMap<String,Boolean> getAllChequeBookRequest(){
         return userRepository.getAllChequeBookRequest();
     }
+
+    public List<String> getUserNamesForCheckBookRequests(){
+        return userRepository.getUserNamesForCheckBookRequests()
+    }
+
+    public void approveChequeBookRequest(String userName){
+        userRepository.approveChequeBookRequest(userName);
+    }
 }

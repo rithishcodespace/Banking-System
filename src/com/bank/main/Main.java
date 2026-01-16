@@ -46,6 +46,7 @@ public class Main {
         System.out.println("2. Create a customer account");
         System.out.println("3. See all transactions of a user");
         System.out.println("4. See Account Balance of a user");
+        System.out.println("5. Approve Chequeue book request");
 
         boolean flag = true;
         String username;
@@ -72,6 +73,16 @@ public class Main {
                     username = scn.nextLine();
                     Double balance = main.fetchBankBalance(username);
                     System.out.println("Account Balance of "+username+ " is: "+balance);
+                case 5:
+                    List<String> userNames = main.getUserNamesForCheckBookRequests();
+                    System.out.println("Please select the userName from the below");
+                    System.out.println(userNames);
+
+                    String AccoutChoosen = scn.nextLine();
+                    main.approveChequeBookRequest(AccoutChoosen);
+                    System.out.println("Cheque book request approved for "+AccoutChoosen);
+
+                    break;
                 default:
                     System.out.println("Invalid choice!");
                     break;
@@ -206,5 +217,13 @@ public class Main {
 
     private HashMap<String,Boolean> getAllChequeBookRequest(){
         return userService.getAllChequeBookRequest();
+    }
+
+    private List<String> getUserNamesForCheckBookRequests(){
+        return userService.getUserNamesForCheckBookRequests();
+    }
+
+    private void approveChequeBookRequest(String userName){
+        userService.approveChequeBookRequest(userName);
     }
 }

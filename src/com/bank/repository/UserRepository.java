@@ -144,4 +144,20 @@ public class UserRepository {
     public HashMap<String,Boolean> getAllChequeBookRequest(){
         return chequeBookRequest;
     }
+
+    public List<String> getUserNamesForCheckBookRequests(){
+       List<String> userNames = new ArrayList<>();
+       for(String key : chequeBookRequest.keySet()){
+           if(!chequeBookRequest.get(key)){
+               userNames.add(key);
+           }
+       }
+       return userNames;
+    }
+
+    public void approveChequeBookRequest(String userName){
+        if(chequeBookRequest.containsKey(userName)){
+            chequeBookRequest.put(userName,true);
+        }
+    }
 }
