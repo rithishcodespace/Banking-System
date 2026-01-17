@@ -1,6 +1,6 @@
 package com.bank.main;
 import com.bank.entity.Transaction;
-import com.bank.entity.User;
+import com.bank.entity.Account;
 import com.bank.service.UserService;
 
 import java.util.HashMap;
@@ -23,13 +23,13 @@ public class Main {
             System.out.println("Enter your password");
             String password = scn.nextLine();
 
-            User user = userService.login(username,password);
-            if(user != null){
-                if(user.getRole().equals("admin")){
+            Account account = userService.login(username,password);
+            if(account != null){
+                if(account.getRole().equals("admin")){
                     main.initAdmin();
                 }
-                else if(user.getRole().equals("user")){
-                    main.initUser(user);
+                else if(account.getRole().equals("user")){
+                    main.initUser(account);
                 }
                 else System.out.println("Invalid role!");
             }
@@ -90,7 +90,7 @@ public class Main {
         }
 
     }
-    private void initUser(User user){
+    private void initUser(Account account){
         boolean flag = true;
         while(flag){
             System.out.println("1. Exit/Logout");
@@ -107,7 +107,7 @@ public class Main {
                     System.out.println("Exited/Logged out...");
                     break;
                 case 2:
-                    Double balance = main.fetchBankBalance(user.getUserName());
+                    Double balance = main.fetchBankBalance(account.getUserName());
                     if(balance == null){
                         System.out.println("Your bank balance is:"+0.0);
                     }
@@ -116,20 +116,20 @@ public class Main {
                     }
                     break;
                 case 3:
-                    main.fundTransfer(user);
+                    main.fundTransfer(account);
                     break;
                 case 4:
-                    main.showTransactions(user.getUserName());
+                    main.showTransactions(account.getUserName());
                     break;
                 case 5:
                     HashMap<String,Boolean> chequeBookRequests = main.getAllChequeBookRequest();
-                    if(chequeBookRequests.containsKey(user.getUserName()) && chequeBookRequests.get(user.getUserName())){
+                    if(chequeBookRequests.containsKey(account.getUserName()) && chequeBookRequests.get(account.getUserName())){
                         System.out.println("You have already raised a request, and it is approved");
                     }
-                    else if(chequeBookRequests.containsKey(user.getUserName()) && !chequeBookRequests.get(user.getUserName())){
+                    else if(chequeBookRequests.containsKey(account.getUserName()) && !chequeBookRequests.get(account.getUserName())){
                         System.out.println("You have already raised a request, and it is pending for approval");
                     }
-                    else main.raiseChequeBookRequest(user.getUserName());
+                    else main.raiseChequeBookRequest(account.getUserName());
                     break;
                 default:
                     System.out.println("Invalid Choice!");
@@ -171,24 +171,24 @@ public class Main {
         return userService.fetchBankBalance(username);
     }
 
-    private User getUser(String username){
+    private Account getUser(String username){
         return userService.getUser(username);
     }
 
-    private void fundTransfer(User user){
+    private void fundTransfer(Account account){
         System.out.println("Enter payee user id");
         String payeeUserName = scn.nextLine();
         // find the account
-        User payeeAccount = getUser(payeeUserName);
+        Account payeeAccount = getUser(payeeUserName);
         if(payeeAccount == null){
             System.out.println("Payee account not found!!");
             return;
         }
         System.out.println("Enter the amount to be transferred");
         Double amount = scn.nextDouble();
-        if(amount <= fetchBankBalance(user.getUserName())){
-            if(userService.transferAmount(user.getUserName(), payeeUserName, amount)){
-                System.out.println("Amount of $"+amount+" is transferred from "+user.getUserName()+" to "+payeeUserName);
+        if(amount <= fetchBankBalance(account.getUserName())){
+            if(userService.transferAmount(account.getUserName(), payeeUserName, amount)){
+                System.out.println("Amount of $"+amount+" is transferred from "+account.getUserName()+" to "+payeeUserName);
             }
             else System.out.println("Amount transaction failed!!");
         }

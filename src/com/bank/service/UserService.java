@@ -1,7 +1,7 @@
 package com.bank.service;
 
 import com.bank.entity.Transaction;
-import com.bank.entity.User;
+import com.bank.entity.Account;
 import com.bank.repository.UserRepository;
 
 import java.util.HashMap;
@@ -15,7 +15,7 @@ public class UserService {
         userRepository.printUsers();
     }
 
-    public User login(String username, String password){
+    public Account login(String username, String password){
         return userRepository.login(username,password);
     }
 
@@ -27,7 +27,7 @@ public class UserService {
         return userRepository.fetchBankBalance(username);
     }
 
-    public User getUser(String username){
+    public Account getUser(String username){
        return userRepository.getUser(username);
     }
 
@@ -48,7 +48,7 @@ public class UserService {
     }
 
     public List<String> getUserNamesForCheckBookRequests(){
-        return userRepository.getUserNamesForCheckBookRequests()
+        return userRepository.getUserNamesForCheckBookRequests();
     }
 
     public void approveChequeBookRequest(String userName){

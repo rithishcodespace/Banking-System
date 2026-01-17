@@ -4,21 +4,21 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import com.bank.entity.Transaction;
-import com.bank.entity.User;
+import com.bank.entity.Account;
 
 public class UserRepository {
 
     // store users
-    private static Set<User>  users = new HashSet<>();
+    private static Set<Account>  users = new HashSet<>();
     // store transactions
     private static List<Transaction> transactions = new ArrayList<>();
     // store checkque book requests
     HashMap<String, Boolean> chequeBookRequest = new HashMap<>();
     static{
-        User user1 = new User("Saravanan", "s", "9865433001", "admin", 0.0);
-        User user2 = new User("Rithish", "r", "9952252304", "user", 1000.0);
-        User user3 = new User("Saroja", "s", "9788008181", "user", 2000.0);
-        User user4 = new User("Nandhini", "n", "8012288898", "user", 3000.0);
+        Account user1 = new Account("Saravanan", "s", "9865433001", "admin", 0.0);
+        Account user2 = new Account("Rithish", "r", "9952252304", "user", 1000.0);
+        Account user3 = new Account("Saroja", "s", "9788008181", "user", 2000.0);
+        Account user4 = new Account("Nandhini", "n", "8012288898", "user", 3000.0);
 
         users.add(user1);
         users.add(user2);
@@ -30,8 +30,8 @@ public class UserRepository {
         System.out.println(users);
     }
 
-    public User login(String username, String password){
-         List<User> finalList = users.stream()
+    public Account login(String username, String password){
+         List<Account> finalList = users.stream()
                  .filter(user -> user.getUserName().equals(username) && user.getPassword().equals(password))
                  .collect(Collectors.toList());
 
@@ -44,12 +44,12 @@ public class UserRepository {
     }
 
     public boolean addNewCustomer(String username, String password, String contactNumber, String role, double accountBalance){
-        User newUser = new User(username, password, contactNumber, role, accountBalance);
+        Account newUser = new Account(username, password, contactNumber, role, accountBalance);
         return users.add(newUser);
     }
 
     public Double fetchBankBalance(String username){
-        List<User> result = users.stream()
+        List<Account> result = users.stream()
                 .filter((user) -> user.getUserName().equals(username))
                 .collect(Collectors.toList());
 
@@ -61,8 +61,8 @@ public class UserRepository {
         }
     }
 
-    public User getUser(String username){
-        List<User> result = users.stream()
+    public Account getUser(String username){
+        List<Account> result = users.stream()
                 .filter((user) -> user.getUserName().equals(username))
                 .collect(Collectors.toList());
 
@@ -82,7 +82,7 @@ public class UserRepository {
     }
 
     private boolean Debit(String userName, Double amount, String payeeUserName){
-        User LoggedInUser = getUser(userName);
+        Account LoggedInUser = getUser(userName);
         Double accountBalance = LoggedInUser.getAccountBalance();
 
         // set won't allow data manipulation so remove - update -add
@@ -106,7 +106,7 @@ public class UserRepository {
     }
 
     private boolean Credit(String payeeUserName, Double amount, String loggedInUserName){
-        User payeeAccount = getUser(payeeUserName);
+        Account payeeAccount = getUser(payeeUserName);
         Double accountBalance = payeeAccount.getAccountBalance();
 
         // set won't allow data manipulation so remove - update -add

@@ -2,7 +2,7 @@ package com.bank.entity;
 
 import java.util.Objects;
 
-public class User {
+public class Account {
 
     private String username;
     private String password;
@@ -10,7 +10,7 @@ public class User {
     private String role;
     private double accountBalance;
 
-    public User(String username, String password, String contactNumber, String role, double accountBalance){
+    public Account(String username, String password, String contactNumber, String role, double accountBalance){
         this.username = username;
         this.password = password;
         this.contactNumber = contactNumber;
@@ -73,7 +73,7 @@ public class User {
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        User user = (User) o;
+        Account user = (Account) o;
         return Objects.equals(username, user.username) && Objects.equals(password, user.password) && Objects.equals(contactNumber, user.contactNumber);
     }
 
